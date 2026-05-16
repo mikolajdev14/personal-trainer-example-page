@@ -1,5 +1,24 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { Figtree, Fraunces } from "next/font/google";
 import "./globals.css";
+
+const figtree = Figtree({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const fraunces = Fraunces({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 export const metadata: Metadata = {
   title: "CoachMate | Trener personalny online i 1:1",
@@ -22,8 +41,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pl">
-      <body>{children}</body>
+    <html lang="pl" className={`${figtree.variable} ${fraunces.variable}`}>
+      <body className="font-sans">{children}</body>
     </html>
   );
 }

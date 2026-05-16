@@ -102,7 +102,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="name"
-          className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+          className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
         >
           Imię i nazwisko
         </label>
@@ -111,7 +111,7 @@ export function ContactForm() {
           name="name"
           value={formData.name}
           onChange={handleChange("name")}
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-emerald-200 transition focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? "name-error" : undefined}
         />
@@ -126,7 +126,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+            className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
           >
             E-mail
           </label>
@@ -136,7 +136,7 @@ export function ContactForm() {
             type="email"
             value={formData.email}
             onChange={handleChange("email")}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-emerald-200 transition focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
           />
@@ -150,7 +150,7 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="phone"
-            className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+            className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
           >
             Telefon
           </label>
@@ -160,7 +160,7 @@ export function ContactForm() {
             type="tel"
             value={formData.phone}
             onChange={handleChange("phone")}
-            className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-emerald-200 transition focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
             aria-invalid={Boolean(errors.phone)}
             aria-describedby={errors.phone ? "phone-error" : undefined}
           />
@@ -175,7 +175,7 @@ export function ContactForm() {
       <div>
         <label
           htmlFor="goal"
-          className="mb-1 block text-sm font-medium text-slate-700 dark:text-slate-200"
+          className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
         >
           Twój cel
         </label>
@@ -185,7 +185,7 @@ export function ContactForm() {
           rows={5}
           value={formData.goal}
           onChange={handleChange("goal")}
-          className="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none ring-emerald-200 transition focus:ring-2 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100"
+          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
           placeholder="Np. chcę zredukować 8 kg i poprawić kondycję"
           aria-invalid={Boolean(errors.goal)}
           aria-describedby={errors.goal ? "goal-error" : undefined}
@@ -207,7 +207,7 @@ export function ContactForm() {
       </Button>
 
       {status === "success" ? (
-        <p className="rounded-lg border border-emerald-300 bg-emerald-50 px-4 py-3 text-sm text-emerald-800 dark:border-emerald-500/40 dark:bg-emerald-500/10 dark:text-emerald-200">
+        <p className="rounded-lg border border-orange-200/90 bg-orange-50/90 px-4 py-3 text-sm text-orange-950 dark:border-orange-500/35 dark:bg-orange-500/10 dark:text-orange-100">
           Dziękuję! Wiadomość została wysłana. Odezwę się w ciągu 24 godzin.
         </p>
       ) : null}
