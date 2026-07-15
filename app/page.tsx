@@ -112,16 +112,6 @@ export default function HomePage() {
           <div className="section-spacing relative">
             <div className="container-shell grid items-center gap-10 sm:gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16">
               <div className="mx-auto w-full max-w-[17.75rem] sm:max-w-lg lg:mx-0 lg:max-w-none">
-                <Reveal>
-                  <p className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-stone-300/85 bg-white/75 px-3 py-1.5 text-[0.58rem] font-semibold uppercase tracking-[0.18em] text-stone-700 shadow-sm backdrop-blur-md dark:border-stone-700 dark:bg-stone-950/55 dark:text-stone-300 sm:mb-6 sm:px-4 sm:text-[0.62rem] sm:tracking-[0.22em]">
-                    <span
-                      aria-hidden="true"
-                      className="h-1 w-1 rounded-full bg-orange-600 dark:bg-orange-400"
-                    />
-                    Trening personalny premium
-                  </p>
-                </Reveal>
-
                 <Reveal delayMs={70}>
                   <h1 className="font-display text-[1.75rem] font-medium leading-[1.12] tracking-tight text-balance text-stone-950 dark:text-stone-50 sm:text-4xl sm:leading-[1.08] md:text-5xl lg:text-[3.35rem]">
                     Zbuduj formę życia i pewność siebie z planem opartym na
@@ -139,10 +129,18 @@ export default function HomePage() {
 
                 <Reveal delayMs={200}>
                   <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:mt-9 sm:max-w-none sm:w-auto sm:flex-row sm:flex-wrap">
-                    <Button href="#kontakt" variant="primary" className="w-full sm:w-auto">
+                    <Button
+                      href="#kontakt"
+                      variant="primary"
+                      className="w-full sm:w-auto"
+                    >
                       Zacznij teraz
                     </Button>
-                    <Button href="#metamorfozy" variant="outline" className="w-full sm:w-auto">
+                    <Button
+                      href="#metamorfozy"
+                      variant="outline"
+                      className="w-full sm:w-auto"
+                    >
                       Zobacz metamorfozy
                     </Button>
                   </div>
@@ -170,7 +168,10 @@ export default function HomePage() {
                 </Reveal>
               </div>
 
-              <Reveal delayMs={120} className="relative mx-auto w-full max-w-[17rem] sm:max-w-sm md:max-w-md lg:mx-0 lg:max-w-none">
+              <Reveal
+                delayMs={120}
+                className="relative mx-auto w-full max-w-[17rem] sm:max-w-sm md:max-w-md lg:mx-0 lg:max-w-none"
+              >
                 <div className="relative isolate">
                   <div
                     className="absolute -inset-1 -z-10 rounded-[1.75rem] bg-gradient-to-br from-orange-300/45 via-stone-200/45 to-transparent blur-2xl dark:from-orange-500/35 dark:via-stone-800/60 dark:to-transparent"
