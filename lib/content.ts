@@ -1,4 +1,5 @@
 import type {
+  AboutPoint,
   BlogPost,
   FaqItem,
   NavLink,
@@ -10,6 +11,10 @@ import type {
   TrustMetric,
 } from "@/lib/types";
 
+const unsplash = (id: string, w: number, h: number) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+
+/** Anchors and labels are unchanged from the previous build: existing links keep working. */
 export const navLinks: NavLink[] = [
   { label: "Home", href: "#home" },
   { label: "O mnie", href: "#o-mnie" },
@@ -20,36 +25,78 @@ export const navLinks: NavLink[] = [
   { label: "Kontakt", href: "#kontakt" },
 ];
 
+/** One label per intent. Every contact-intent CTA on the page uses this string. */
+export const CONTACT_CTA = "Umów konsultację";
+
+export const hero = {
+  headline: ["Forma,", "która zostaje"],
+  lede: "Trening i żywienie prowadzone na danych, nie na zgadywaniu. Dla zapracowanych, którzy chcą efektu na lata.",
+  image: unsplash("1517836357463-d25dfeac3438", 1920, 1280),
+  imageAlt: "Sztanga i pozycja startowa martwego ciągu na siłowni",
+};
+
 export const trustMetrics: TrustMetric[] = [
   { label: "Zadowolonych podopiecznych", value: "380+" },
   { label: "Lat doświadczenia", value: "10" },
   { label: "Certyfikaty i szkolenia", value: "14" },
 ];
 
+export const aboutIntro =
+  "Od 10 lat prowadzę treningi personalne i współprace online. Łączę naukowe podejście z prostymi rozwiązaniami, które wdrożysz od razu.";
+
+export const aboutImage = {
+  src: unsplash("1526506118085-60ce8714f8c5", 900, 1200),
+  alt: "Trening podciągania na drążku w hali treningowej",
+};
+
+export const aboutPoints: AboutPoint[] = [
+  {
+    title: "Kwalifikacje",
+    text: "Certyfikowany trener personalny i instruktor przygotowania motorycznego.",
+  },
+  {
+    title: "Specjalizacja",
+    text: "Redukcja tkanki tłuszczowej, budowa sylwetki i trening funkcjonalny.",
+  },
+  {
+    title: "Wartości",
+    text: "Konsekwencja, edukacja i długoterminowe nawyki zamiast chwilowych rozwiązań.",
+  },
+];
+
+/** Four services, four bento cells. Two carry photography, one carries the accent fill. */
 export const services: Service[] = [
   {
     title: "Trening indywidualny",
     description:
-      "Spersonalizowane jednostki treningowe 1:1 na siłowni lub w studio, z pełną korekcją techniki.",
+      "Spersonalizowane jednostki 1:1 na siłowni lub w studio, z pełną korekcją techniki.",
     priceFrom: "149",
+    image: unsplash("1583454110551-21f2fa2afe61", 1200, 800),
+    imageAlt: "Podnoszenie hantli ze stojaka",
+    tone: "plain",
   },
   {
     title: "Plan treningowy online",
     description:
       "Plan dopasowany do Twojego celu, sprzętu i grafiku, aktualizowany co 4 tygodnie.",
     priceFrom: "199",
+    image: unsplash("1534438327276-14e5300c3a48", 900, 1300),
+    imageAlt: "Stojak z hantlami na siłowni",
+    tone: "plain",
   },
   {
     title: "Diet coaching",
     description:
       "Praktyczne wsparcie żywieniowe bez restrykcji: nawyki, jadłospis i regularne konsultacje.",
     priceFrom: "179",
+    tone: "accent",
   },
   {
     title: "Konsultacje 1:1",
     description:
-      "Jednorazowa konsultacja strategiczna: analiza błędów, plan działania i konkretne rekomendacje.",
+      "Jednorazowa konsultacja strategiczna: analiza błędów i konkretne rekomendacje.",
     priceFrom: "129",
+    tone: "plain",
   },
 ];
 
@@ -76,48 +123,55 @@ export const testimonials: Testimonial[] = [
     name: "Katarzyna, 34 lata",
     result: "-11 kg w 5 miesięcy",
     quote:
-      "Pierwszy raz schudłam bez efektu jojo. Plan był prosty, realny i idealnie dopasowany do pracy i dzieci.",
-    rating: 5,
+      "Pierwszy raz schudłam bez efektu jojo. Plan był prosty i dopasowany do pracy oraz dzieci.",
   },
   {
     name: "Michał, 29 lat",
     result: "+7 kg masy mięśniowej",
     quote:
       "W końcu wiem jak trenować mądrze. Technika, regeneracja i dieta weszły mi w nawyk.",
-    rating: 5,
   },
   {
     name: "Joanna, 41 lat",
-    result: "Lepsza sylwetka i brak bólu pleców",
+    result: "Koniec z bólem pleców",
     quote:
       "Po 3 miesiącach wróciła energia i pewność siebie. Treningi są wymagające, ale świetnie prowadzone.",
-    rating: 5,
   },
 ];
 
+/*
+  TODO: replace with REAL client before/after photography before launch.
+  These are stock training images, not genuine paired transformations, so the two
+  sides of each slider are different people. They are matched only on framing and
+  context so the comparison reads as a coherent composition.
+  Required per client: two frames, same person, same pose, same lighting and
+  background, landscape 1400x960.
+*/
 export const transformations: Transformation[] = [
   {
     name: "Przemek",
-    beforeImage:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=900&q=80",
-    afterImage:
-      "https://images.unsplash.com/photo-1579758682665-53a1a614eea6?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    summary: "8 miesięcy, trening siłowy i praca nad nawykami",
+    beforeImage: unsplash("1571019614242-c5c5dee9f50b", 1400, 960),
+    afterImage: unsplash("1579758682665-53a1a614eea6", 1400, 960),
   },
   {
     name: "Magda",
-    beforeImage:
-      "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=900&q=80",
-    afterImage:
-      "https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=900&q=80",
+    summary: "6 miesięcy, redukcja i budowa siły",
+    beforeImage: unsplash("1518611012118-696072aa579a", 1400, 960),
+    afterImage: unsplash("1594381898411-846e7d193883", 1400, 960),
   },
   {
     name: "Łukasz",
-    beforeImage:
-      "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=900&q=80",
-    afterImage:
-      "https://images.unsplash.com/photo-1669322779651-5ca89652492e?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    summary: "10 miesięcy, powrót do formy po przerwie",
+    beforeImage: unsplash("1669322779651-5ca89652492e", 1400, 960),
+    afterImage: unsplash("1581009146145-b5ef050c2e1e", 1400, 960),
   },
 ];
+
+export const pricingImage = {
+  src: unsplash("1546483875-ad9014c88eba", 1100, 900),
+  alt: "Trening z hantlami na ławce",
+};
 
 export const pricingPlans: PricingPlan[] = [
   {
@@ -137,9 +191,9 @@ export const pricingPlans: PricingPlan[] = [
     description:
       "Najlepszy balans między wsparciem a ceną dla większości klientów.",
     features: [
-      "Plan treningowy + korekty",
-      "Diet coaching i kontrola postępów",
-      "4 konsultacje online / miesiąc",
+      "Plan treningowy i bieżące korekty",
+      "Diet coaching oraz kontrola postępów",
+      "4 konsultacje online w miesiącu",
       "Kontakt WhatsApp 5 dni w tygodniu",
     ],
     recommended: true,
@@ -194,25 +248,40 @@ export const blogPosts: BlogPost[] = [
   {
     title: "5 najczęstszych błędów na redukcji i jak ich uniknąć",
     excerpt:
-      "Sprawdź, co najczęściej blokuje spadek tkanki tłuszczowej i jak poprawić wyniki bez radykalnych diet.",
+      "Co najczęściej blokuje spadek tkanki tłuszczowej i jak poprawić wyniki bez radykalnych diet.",
     date: "12 marca 2026",
     readTime: "6 min",
     category: "Redukcja",
+    image: unsplash("1571019613454-1cb2f99b2d8b", 700, 900),
   },
   {
     title: "Plan treningowy dla zabieganych: 3 dni, realne efekty",
     excerpt:
-      "Minimum skutecznego planu treningowego dla osób, które mają napięty grafik i chcą trenować mądrze.",
+      "Minimum skutecznego planu dla osób, które mają napięty grafik i chcą trenować mądrze.",
     date: "3 marca 2026",
     readTime: "8 min",
     category: "Trening",
+    image: unsplash("1541534741688-6078c6bfb5c5", 700, 900),
   },
   {
     title: "Jak zbudować zdrowe nawyki żywieniowe na lata",
     excerpt:
-      "Praktyczne wskazówki, dzięki którym utrzymasz formę bez liczenia każdej kalorii i ciągłych wyrzeczeń.",
+      "Praktyczne wskazówki, dzięki którym utrzymasz formę bez liczenia każdej kalorii.",
     date: "20 lutego 2026",
     readTime: "7 min",
     category: "Odżywianie",
+    image: unsplash("1490645935967-10de6ba17061", 700, 900),
   },
 ];
+
+export const contactDetails = {
+  phone: "+48 555 123 456",
+  email: "kontakt@coachmate.pl",
+  area: "Warszawa i współpraca online w całej Polsce",
+  hours: "Odpowiadam od poniedziałku do soboty, zwykle w ciągu 24 godzin.",
+  socials: [
+    { label: "Instagram", handle: "@coachmate.fit", href: "#" },
+    { label: "Facebook", handle: "CoachMate", href: "#" },
+    { label: "YouTube", handle: "CoachMate", href: "#" },
+  ],
+};

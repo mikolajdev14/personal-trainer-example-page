@@ -2,7 +2,7 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { MouseEventHandler, ReactNode } from "react";
 
-type ButtonVariant = "primary" | "secondary" | "outline";
+type ButtonVariant = "primary" | "outline" | "inverse";
 
 interface BaseProps {
   variant?: ButtonVariant;
@@ -24,43 +24,45 @@ interface NativeButtonProps extends BaseProps {
 
 type ButtonProps = LinkButtonProps | NativeButtonProps;
 
+/*
+  Contrast, both modes:
+  primary  volt fill  + near-black label  (~15:1)
+  outline  page ground + full-strength fg label, hairline-strong border
+  inverse  fg fill    + page-ground label (~15:1)
+*/
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-stone-900 text-white shadow-lift hover:-translate-y-0.5 hover:bg-stone-800 focus-visible:ring-orange-400/40 dark:bg-stone-100 dark:text-stone-950 dark:hover:bg-white",
-  secondary:
-    "bg-orange-700 text-white shadow-lift hover:-translate-y-0.5 hover:bg-orange-600 focus-visible:ring-orange-300/50 dark:bg-orange-600 dark:hover:bg-orange-500",
+    "bg-accent text-accent-ink hover:brightness-[1.08] active:brightness-100",
   outline:
-    "border border-stone-300/90 bg-white/90 text-stone-900 shadow-sm backdrop-blur-sm hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white focus-visible:ring-stone-400/30 dark:border-stone-600 dark:bg-stone-900/80 dark:text-stone-100 dark:hover:border-stone-500 dark:hover:bg-stone-900",
+    "border border-hairline-strong text-fg hover:bg-fg hover:text-ink hover:border-fg",
+  inverse: "bg-fg text-ink hover:opacity-90",
 };
 
+/* Shape lock: no radius. Labels never wrap. */
 const commonClasses =
-  "inline-flex min-h-[2.75rem] w-fit max-w-full items-center justify-center rounded-lg px-4 py-2.5 text-xs font-semibold tracking-tight transition-all duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-stone-50 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 sm:min-h-0 sm:px-5 sm:py-3 sm:text-sm dark:focus-visible:ring-offset-stone-950";
+  "group/btn inline-flex min-h-[3rem] w-fit max-w-full items-center justify-center gap-3 whitespace-nowrap px-6 py-3 font-mono text-[0.6875rem] font-medium uppercase tracking-[0.16em] transition-[background-color,color,border-color,filter,transform] duration-300 ease-out active:translate-y-px disabled:cursor-not-allowed disabled:opacity-55 disabled:active:translate-y-0 motion-reduce:transition-none sm:text-xs";
 
 export function Button(props: ButtonProps) {
   const variant = props.variant ?? "primary";
   const className = cn(commonClasses, variants[variant], props.className);
 
   if ("href" in props) {
+    const shared = {
+      className,
+      "aria-label": props.ariaLabel,
+      onClick: props.onClick,
+    };
+
     if (props.href.startsWith("#")) {
       return (
-        <a
-          href={props.href}
-          className={className}
-          aria-label={props.ariaLabel}
-          onClick={props.onClick}
-        >
+        <a href={props.href} {...shared}>
           {props.children}
         </a>
       );
     }
 
     return (
-      <Link
-        href={props.href}
-        className={className}
-        aria-label={props.ariaLabel}
-        onClick={props.onClick}
-      >
+      <Link href={props.href} {...shared}>
         {props.children}
       </Link>
     );

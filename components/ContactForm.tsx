@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CheckCircleIcon, WarningCircleIcon } from "@phosphor-icons/react";
 import { Button } from "@/components/Button";
 
 interface FormData {
@@ -10,12 +11,7 @@ interface FormData {
   goal: string;
 }
 
-interface FormErrors {
-  name?: string;
-  email?: string;
-  phone?: string;
-  goal?: string;
-}
+type FormErrors = Partial<Record<keyof FormData, string>>;
 
 const initialData: FormData = {
   name: "",
@@ -23,6 +19,17 @@ const initialData: FormData = {
   phone: "",
   goal: "",
 };
+
+/* Field names and order are unchanged, so the mock endpoint and any tracking still line up. */
+const fields = [
+  { id: "name", label: "Imię i nazwisko", type: "text", autoComplete: "name" },
+  { id: "email", label: "E-mail", type: "email", autoComplete: "email" },
+  { id: "phone", label: "Telefon", type: "tel", autoComplete: "tel" },
+] as const;
+
+/* Labels sit above inputs, helper below, errors below that. Contrast is fg / fg-muted, never lighter. */
+const inputClasses =
+  "w-full border border-hairline-strong bg-ink px-4 py-3 text-[0.9375rem] text-fg outline-none transition-colors duration-200 placeholder:text-fg-muted focus:border-accent-text motion-reduce:transition-none aria-[invalid=true]:border-red-500";
 
 export function ContactForm() {
   const [formData, setFormData] = useState<FormData>(initialData);
@@ -37,13 +44,11 @@ export function ContactForm() {
       nextErrors.name = "Podaj imię i nazwisko (min. 2 znaki).";
     }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
       nextErrors.email = "Podaj poprawny adres e-mail.";
     }
 
-    const phoneRegex = /^[+]?[(]?[0-9\s-]{7,20}$/;
-    if (!phoneRegex.test(formData.phone)) {
+    if (!/^[+]?[(]?[0-9\s-]{7,20}$/.test(formData.phone)) {
       nextErrors.phone = "Podaj poprawny numer telefonu.";
     }
 
@@ -96,102 +101,64 @@ export function ContactForm() {
     <form
       noValidate
       onSubmit={handleSubmit}
-      className="space-y-4"
+      className="space-y-7"
       aria-label="Formularz kontaktowy"
     >
-      <div>
-        <label
-          htmlFor="name"
-          className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
-        >
-          Imię i nazwisko
-        </label>
-        <input
-          id="name"
-          name="name"
-          value={formData.name}
-          onChange={handleChange("name")}
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
-          aria-invalid={Boolean(errors.name)}
-          aria-describedby={errors.name ? "name-error" : undefined}
-        />
-        {errors.name ? (
-          <p id="name-error" className="mt-1 text-xs text-rose-600">
-            {errors.name}
-          </p>
-        ) : null}
-      </div>
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        <div>
+      {fields.map((field) => (
+        <div key={field.id} className="grid gap-2">
           <label
-            htmlFor="email"
-            className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
+            htmlFor={field.id}
+            className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg"
           >
-            E-mail
+            {field.label}
           </label>
           <input
-            id="email"
-            name="email"
-            type="email"
-            value={formData.email}
-            onChange={handleChange("email")}
-            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "email-error" : undefined}
+            id={field.id}
+            name={field.id}
+            type={field.type}
+            autoComplete={field.autoComplete}
+            value={formData[field.id]}
+            onChange={handleChange(field.id)}
+            className={inputClasses}
+            aria-invalid={Boolean(errors[field.id])}
+            aria-describedby={errors[field.id] ? `${field.id}-error` : undefined}
           />
-          {errors.email ? (
-            <p id="email-error" className="mt-1 text-xs text-rose-600">
-              {errors.email}
+          {errors[field.id] ? (
+            <p
+              id={`${field.id}-error`}
+              className="text-sm text-red-600 dark:text-red-400"
+            >
+              {errors[field.id]}
             </p>
           ) : null}
         </div>
+      ))}
 
-        <div>
-          <label
-            htmlFor="phone"
-            className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
-          >
-            Telefon
-          </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            value={formData.phone}
-            onChange={handleChange("phone")}
-            className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={errors.phone ? "phone-error" : undefined}
-          />
-          {errors.phone ? (
-            <p id="phone-error" className="mt-1 text-xs text-rose-600">
-              {errors.phone}
-            </p>
-          ) : null}
-        </div>
-      </div>
-
-      <div>
+      <div className="grid gap-2">
         <label
           htmlFor="goal"
-          className="mb-1 block text-sm font-medium text-stone-700 dark:text-stone-200"
+          className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-fg"
         >
           Twój cel
         </label>
+        <p id="goal-help" className="text-sm text-fg-muted">
+          Im konkretniej opiszesz cel, tym trafniejszy plan przygotuję.
+        </p>
         <textarea
           id="goal"
           name="goal"
           rows={5}
           value={formData.goal}
           onChange={handleChange("goal")}
-          className="w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-[0.9375rem] text-stone-900 outline-none ring-orange-200/60 transition focus:border-orange-400/70 focus:ring-2 sm:px-4 sm:py-3 sm:text-sm dark:border-stone-700 dark:bg-stone-950 dark:text-stone-100 dark:focus:border-orange-500/50 dark:focus:ring-orange-900/40"
+          className={inputClasses}
           placeholder="Np. chcę zredukować 8 kg i poprawić kondycję"
           aria-invalid={Boolean(errors.goal)}
-          aria-describedby={errors.goal ? "goal-error" : undefined}
+          aria-describedby={
+            errors.goal ? "goal-help goal-error" : "goal-help"
+          }
         />
         {errors.goal ? (
-          <p id="goal-error" className="mt-1 text-xs text-rose-600">
+          <p id="goal-error" className="text-sm text-red-600 dark:text-red-400">
             {errors.goal}
           </p>
         ) : null}
@@ -203,20 +170,34 @@ export function ContactForm() {
         variant="primary"
         className="w-full sm:w-auto"
       >
-        {isSubmitting ? "Wysyłanie..." : "Wyślij wiadomość"}
+        {isSubmitting ? "Wysyłanie" : "Wyślij wiadomość"}
       </Button>
 
-      {status === "success" ? (
-        <p className="rounded-lg border border-orange-200/90 bg-orange-50/90 px-4 py-3 text-sm text-orange-950 dark:border-orange-500/35 dark:bg-orange-500/10 dark:text-orange-100">
-          Dziękuję! Wiadomość została wysłana. Odezwę się w ciągu 24 godzin.
-        </p>
-      ) : null}
+      <div aria-live="polite">
+        {status === "success" ? (
+          <p className="flex items-start gap-3 border border-accent-text/40 bg-accent/10 px-4 py-3 text-sm text-fg">
+            <CheckCircleIcon
+              size={18}
+              weight="light"
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-accent-text"
+            />
+            Dziękuję. Wiadomość została wysłana, odezwę się w ciągu 24 godzin.
+          </p>
+        ) : null}
 
-      {status === "error" ? (
-        <p className="rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-800 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-200">
-          Coś poszło nie tak. Spróbuj ponownie za chwilę.
-        </p>
-      ) : null}
+        {status === "error" ? (
+          <p className="flex items-start gap-3 border border-red-500/50 px-4 py-3 text-sm text-fg">
+            <WarningCircleIcon
+              size={18}
+              weight="light"
+              aria-hidden="true"
+              className="mt-0.5 shrink-0 text-red-600 dark:text-red-400"
+            />
+            Coś poszło nie tak. Spróbuj ponownie za chwilę.
+          </p>
+        ) : null}
+      </div>
     </form>
   );
 }

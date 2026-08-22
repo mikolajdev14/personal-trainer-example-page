@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces } from "next/font/google";
+import { Anton, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const figtree = Figtree({
+const display = Anton({
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Geist({
   subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const mono = Geist_Mono({
   subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -35,14 +42,30 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://coachmate.example.com"),
 };
 
+// Applies the stored or system theme before first paint so the ground never flashes.
+const themeBootstrap = `(function(){try{var s=localStorage.getItem("coachmate-theme");var d=s?s==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d){document.documentElement.classList.add("dark")}}catch(e){}})();`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pl" className={`${figtree.variable} ${fraunces.variable}`}>
-      <body className="font-sans">{children}</body>
+    <html
+      lang="pl"
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
+      </head>
+      <body className="font-sans">
+        {children}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-[60] grain-layer opacity-[0.035] mix-blend-overlay dark:opacity-[0.05]"
+        />
+      </body>
     </html>
   );
 }

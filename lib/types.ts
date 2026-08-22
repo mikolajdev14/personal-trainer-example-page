@@ -12,6 +12,11 @@ export interface Service {
   title: string;
   description: string;
   priceFrom: string;
+  /** Optional photography for the bento cells that carry a visual. */
+  image?: string;
+  imageAlt?: string;
+  /** Cells marked `accent` carry the volt fill instead of an image. */
+  tone?: "plain" | "accent";
 }
 
 export interface Step {
@@ -23,11 +28,11 @@ export interface Testimonial {
   name: string;
   result: string;
   quote: string;
-  rating: number;
 }
 
 export interface Transformation {
   name: string;
+  summary: string;
   beforeImage: string;
   afterImage: string;
 }
@@ -51,4 +56,10 @@ export interface BlogPost {
   date: string;
   readTime: string;
   category: string;
+  image: string;
+}
+
+export interface AboutPoint {
+  title: string;
+  text: string;
 }

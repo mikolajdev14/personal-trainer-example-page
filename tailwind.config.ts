@@ -11,47 +11,39 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-display)", "Impact", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      boxShadow: {
-        lift: "0 18px 50px rgba(28, 25, 23, 0.08)",
-        card: "0 1px 0 rgba(28, 25, 23, 0.06), 0 22px 60px rgba(28, 25, 23, 0.07)",
+      colors: {
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        "ink-2": "rgb(var(--ink-2) / <alpha-value>)",
+        "ink-3": "rgb(var(--ink-3) / <alpha-value>)",
+        fg: "rgb(var(--fg) / <alpha-value>)",
+        "fg-muted": "rgb(var(--fg-muted) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        "accent-text": "rgb(var(--accent-text) / <alpha-value>)",
+        "accent-ink": "rgb(var(--accent-ink) / <alpha-value>)",
+      },
+      borderColor: {
+        DEFAULT: "var(--hairline)",
+        hairline: "var(--hairline)",
+        "hairline-strong": "var(--hairline-strong)",
+      },
+      borderRadius: {
+        // Shape lock: the page has no corner radius anywhere.
+        none: "0",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
       keyframes: {
-        "fade-up-soft": {
-          "0%": { opacity: "0", transform: "translateY(18px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        "hero-blob-a": {
-          "0%, 100%": { transform: "translate(0%, 0%) scale(1)" },
-          "50%": { transform: "translate(12%, -6%) scale(1.06)" },
-        },
-        "hero-blob-b": {
-          "0%, 100%": { transform: "translate(0%, 0%) scale(1)" },
-          "50%": { transform: "translate(-10%, 8%) scale(1.04)" },
-        },
-        "hero-line": {
-          "0%": { transform: "translateX(-100%)", opacity: "0" },
-          "30%": { opacity: "0.45" },
-          "100%": { transform: "translateX(100%)", opacity: "0" },
-        },
-        shine: {
-          "0%": { backgroundPosition: "200% center" },
-          "100%": { backgroundPosition: "-200% center" },
+        "rule-in": {
+          "0%": { transform: "scaleX(0)" },
+          "100%": { transform: "scaleX(1)" },
         },
       },
       animation: {
-        "fade-up-soft": "fade-up-soft 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
-        "hero-blob-a": "hero-blob-a 18s ease-in-out infinite",
-        "hero-blob-b": "hero-blob-b 22s ease-in-out infinite",
-        "hero-line": "hero-line 5.5s ease-in-out infinite",
-        shine: "shine 2.8s ease-in-out infinite",
-      },
-      backgroundImage: {
-        "mesh-hero":
-          "radial-gradient(closest-side at 18% 22%, rgba(194, 65, 12, 0.16), transparent 58%), radial-gradient(closest-side at 82% 12%, rgba(120, 113, 108, 0.16), transparent 52%), radial-gradient(closest-side at 70% 78%, rgba(194, 65, 12, 0.1), transparent 55%)",
-        "grid-fine":
-          "linear-gradient(to right, rgba(120,113,108,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(120,113,108,0.07) 1px, transparent 1px)",
+        "rule-in": "rule-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both",
       },
     },
   },

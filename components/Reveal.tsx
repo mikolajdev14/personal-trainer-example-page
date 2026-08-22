@@ -1,71 +1,42 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { motion, useReducedMotion } from "motion/react";
+import type { ReactNode } from "react";
 
 interface RevealProps {
   children: ReactNode;
   className?: string;
-  delayMs?: number;
+  /** Stagger index. Each step adds 60ms. */
+  index?: number;
+  as?: "div" | "li" | "article";
 }
 
-export function Reveal({ children, className, delayMs = 0 }: RevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const id = requestAnimationFrame(() => setVisible(true));
-      return () => cancelAnimationFrame(id);
-    }
-
-    const element = ref.current;
-    if (!element) {
-      return;
-    }
-
-    const timeoutIds = new Set<number>();
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) {
-          return;
-        }
-
-        observer.disconnect();
-        if (delayMs > 0) {
-          const id = window.setTimeout(() => setVisible(true), delayMs);
-          timeoutIds.add(id);
-        } else {
-          setVisible(true);
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
-    );
-
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      timeoutIds.forEach((tid) => clearTimeout(tid));
-    };
-  }, [delayMs]);
+/**
+ * Scroll-reveal. Motivated: it sequences a section's content so the eye lands on
+ * the headline before the supporting material. Collapses to static under reduced motion.
+ */
+export function Reveal({
+  children,
+  className,
+  index = 0,
+  as = "div",
+}: RevealProps) {
+  const reduce = useReducedMotion();
+  const Tag = motion[as];
 
   return (
-    <div
-      ref={ref}
-      className={cn(
-        "transition-[opacity,transform] duration-[850ms] [transition-timing-function:cubic-bezier(0.22,1,0.36,1)] motion-reduce:duration-150 motion-reduce:transition-none",
-        visible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-10 opacity-0",
-        className,
-      )}
+    <Tag
+      className={className}
+      initial={reduce ? false : { opacity: 0, y: 22 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{
+        duration: 0.7,
+        delay: reduce ? 0 : index * 0.06,
+        ease: [0.16, 1, 0.3, 1],
+      }}
     >
       {children}
-    </div>
+    </Tag>
   );
 }
